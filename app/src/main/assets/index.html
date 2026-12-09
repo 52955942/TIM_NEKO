@@ -39,6 +39,57 @@
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
   </style>
+
+  <!-- 悬浮窗模式：?overlay=1 时压缩成适合小浮窗的单列布局 -->
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('overlay') !== '1') return;
+      document.documentElement.classList.add('overlay-mode');
+      document.addEventListener('DOMContentLoaded', function () {
+        var bubble = document.getElementById('previewBubble');
+        if (bubble) {
+          var card = bubble.closest('main > section > div');
+          if (card) card.classList.add('neko-hide');
+        }
+      });
+    })();
+  </script>
+  <style>
+    html.overlay-mode,
+    html.overlay-mode body { min-height: 0 !important; }
+    html.overlay-mode body { background: #F3F6FA; }
+    html.overlay-mode header { display: none !important; }
+    html.overlay-mode .neko-hide { display: none !important; }
+    html.overlay-mode main > section > div:has(#previewBubble) { display: none !important; }
+    html.overlay-mode main {
+      display: block !important;
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 8px 8px 22px !important;
+      gap: 0 !important;
+    }
+    html.overlay-mode main > section,
+    html.overlay-mode main > aside {
+      width: auto !important;
+      display: block !important;
+      gap: 0 !important;
+    }
+    html.overlay-mode main > section > div,
+    html.overlay-mode main > aside {
+      border-radius: 14px !important;
+      padding: 12px !important;
+    }
+    html.overlay-mode main > section > div + div,
+    html.overlay-mode main > aside { margin-top: 8px !important; }
+    html.overlay-mode main > aside .max-h-\[460px\],
+    html.overlay-mode main > aside .max-h-\[520px\] { max-height: 320px !important; }
+    html.overlay-mode #inputText { min-height: 64px !important; }
+    html.overlay-mode #outputText { min-height: 64px !important; }
+    html.overlay-mode .sm\:p-5 { padding: 12px !important; }
+    html.overlay-mode .py-5 { padding-top: 8px !important; padding-bottom: 8px !important; }
+    html.overlay-mode ::-webkit-scrollbar { width: 4px; }
+  </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
